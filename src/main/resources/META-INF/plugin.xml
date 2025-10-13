@@ -9,7 +9,11 @@
     <resource-bundle>messages.MyBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.konstbeliakov.qodandainternshiptesttaskattempt2.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.konstbeliakov.qodandainternshiptesttaskattempt2.startup.MyProjectActivity" />
+        <fileType
+          name="Cobol File"
+          implementationClass="com.github.konstbeliakov.qodandainternshiptesttaskattempt2.CobolFileType"
+          fieldName="INSTANCE"
+          language="Cobol"
+          extensions="cbl;cob;cobol"/>
     </extensions>
 </idea-plugin>
