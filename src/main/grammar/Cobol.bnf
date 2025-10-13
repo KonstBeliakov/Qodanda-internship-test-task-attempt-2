@@ -1,6 +1,5 @@
 {
   parserClass="com.github.konstbeliakov.qodandainternshiptesttaskattempt2.parser.CobolParser"
-
   extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
 
   psiClassPrefix="Cobol"
@@ -33,27 +32,33 @@ tokens = {
   EQUALS         = '='
   LPAREN         = '('
   RPAREN         = ')'
-  NUMBER         = 'NUMBER'
-  IDENTIFIER     = 'IDENTIFIER'
-  STRING         = 'STRING'
+  NUMBER
+  IDENTIFIER
+  STRING
 }
 
 file ::= line*
 
-private line ::= line_no? (division | program_id | working_storage_section | ws_var_decl
-                           | paragraph | statement) DOT?
+private line ::= line_no? (division_any
+                           | program_id_stmt
+                           | working_storage_section
+                           | ws_var_decl
+                           | paragraph
+                           | statement) DOT?
 
 line_no ::= NUMBER
 
-division ::= IDENTIFICATION DIVISION
 identification_division ::= IDENTIFICATION DIVISION
-data_division           ::= DATA DIVISION
-procedure_division      ::= PROCEDURE DIVISION
+data_division           ::= DATA           DIVISION
+procedure_division      ::= PROCEDURE      DIVISION
 
-program_id ::= PROGRAM_ID DOT IDENTIFIER DOT
+division_any ::= identification_division
+               | data_division
+               | procedure_division
+
+program_id_stmt ::= PROGRAM_ID DOT IDENTIFIER DOT
 
 working_storage_section ::= WORKING_STORAGE SECTION
-
 ws_var_decl ::= NUMBER IDENTIFIER PIC pic_pattern VALUE NUMBER
 pic_pattern ::= '9' LPAREN NUMBER RPAREN
 

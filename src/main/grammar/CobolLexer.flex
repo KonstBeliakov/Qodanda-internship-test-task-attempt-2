@@ -38,9 +38,10 @@ STRING_SQ   = \'[^\'\n]*\'
 {STRING_SQ}      { return STRING; }
 {NUMBER_LIT}     { return NUMBER; }
 
+"DIVISION"       { return DIVISION; }
+"PROGRAM-ID"     { return PROGRAM_ID; }
 "IDENTIFICATION" { return IDENTIFICATION; }
 "DATA"           { return DATA; }
-//"WORKING-STORAGE"{ return WORKING_STORAGE; }
 "SECTION"        { return SECTION; }
 "PIC"            { return PIC; }
 "VALUE"          { return VALUE; }
