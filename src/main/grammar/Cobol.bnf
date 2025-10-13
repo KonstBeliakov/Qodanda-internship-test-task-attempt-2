@@ -1,0 +1,72 @@
+{
+  parserClass="com.github.konstbeliakov.qodandainternshiptesttaskattempt2.parser.CobolParser"
+
+  extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
+
+  psiClassPrefix="Cobol"
+  psiImplClassSuffix="Impl"
+  psiPackage="com.github.konstbeliakov.qodandainternshiptesttaskattempt2.psi"
+  psiImplPackage="com.github.konstbeliakov.qodandainternshiptesttaskattempt2.psi.impl"
+
+  elementTypeHolderClass="com.github.konstbeliakov.qodandainternshiptesttaskattempt2.psi.CobolTypes"
+  elementTypeClass="com.github.konstbeliakov.qodandainternshiptesttaskattempt2.psi.CobolElementType"
+  tokenTypeClass="com.github.konstbeliakov.qodandainternshiptesttaskattempt2.psi.CobolTokenType"
+}
+
+tokens = {
+  IDENTIFICATION = 'IDENTIFICATION'
+  DATA           = 'DATA'
+  WORKING_STORAGE= 'WORKING-STORAGE'
+  SECTION        = 'SECTION'
+  PIC            = 'PIC'
+  VALUE          = 'VALUE'
+  PROCEDURE      = 'PROCEDURE'
+  PERFORM        = 'PERFORM'
+  VARYING        = 'VARYING'
+  FROM           = 'FROM'
+  BY             = 'BY'
+  UNTIL          = 'UNTIL'
+  STOP           = 'STOP'
+  RUN            = 'RUN'
+  DISPLAY        = 'DISPLAY'
+  DOT            = '.'
+  EQUALS         = '='
+  LPAREN         = '('
+  RPAREN         = ')'
+  NUMBER         = 'NUMBER'
+  IDENTIFIER     = 'IDENTIFIER'
+  STRING         = 'STRING'
+}
+
+file ::= line*
+
+private line ::= line_no? (division | program_id | working_storage_section | ws_var_decl
+                           | paragraph | statement) DOT?
+
+line_no ::= NUMBER
+
+division ::= IDENTIFICATION DIVISION
+identification_division ::= IDENTIFICATION DIVISION
+data_division           ::= DATA DIVISION
+procedure_division      ::= PROCEDURE DIVISION
+
+program_id ::= PROGRAM_ID DOT IDENTIFIER DOT
+
+working_storage_section ::= WORKING_STORAGE SECTION
+
+ws_var_decl ::= NUMBER IDENTIFIER PIC pic_pattern VALUE NUMBER
+pic_pattern ::= '9' LPAREN NUMBER RPAREN
+
+paragraph ::= IDENTIFIER
+
+statement ::= perform_stmt
+            | stop_run_stmt
+            | display_stmt
+
+perform_stmt ::= PERFORM IDENTIFIER VARYING IDENTIFIER FROM NUMBER BY NUMBER UNTIL condition
+condition     ::= IDENTIFIER EQUALS NUMBER
+
+stop_run_stmt ::= STOP RUN
+
+display_stmt ::= DISPLAY display_atom+
+display_atom ::= STRING | IDENTIFIER

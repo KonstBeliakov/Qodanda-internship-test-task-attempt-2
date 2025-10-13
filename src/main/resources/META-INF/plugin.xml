@@ -15,5 +15,9 @@
           fieldName="INSTANCE"
           language="Cobol"
           extensions="cbl;cob;cobol"/>
+
+        <lang.parserDefinition
+            language="Cobol"
+            implementationClass="com.github.konstbeliakov.qodandainternshiptesttaskattempt2.CobolParserDefinition"/>
     </extensions>
 </idea-plugin>
