@@ -54,6 +54,7 @@ STRING_SQ   = \'[^\'\n]*\'
 "STOP"           { return STOP; }
 "RUN"            { return RUN; }
 "DISPLAY"        { return DISPLAY; }
+"WORKING-STORAGE" { return WORKING_STORAGE; }
 
 {IDENT}          { return IDENTIFIER; }
 
